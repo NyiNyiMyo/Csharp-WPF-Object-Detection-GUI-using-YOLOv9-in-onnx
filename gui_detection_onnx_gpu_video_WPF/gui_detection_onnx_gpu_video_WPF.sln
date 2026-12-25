@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37614.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "gui_detection_onnx_gpu_video_WPF", "gui_detection_onnx_gpu_video_WPF.csproj", "{CD5CCC0F-5F29-4C42-A4C1-5630441E7765}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CD5CCC0F-5F29-4C42-A4C1-5630441E7765}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CD5CCC0F-5F29-4C42-A4C1-5630441E7765}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CD5CCC0F-5F29-4C42-A4C1-5630441E7765}.Debug|x64.ActiveCfg = Debug|x64
+		{CD5CCC0F-5F29-4C42-A4C1-5630441E7765}.Debug|x64.Build.0 = Debug|x64
+		{CD5CCC0F-5F29-4C42-A4C1-5630441E7765}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CD5CCC0F-5F29-4C42-A4C1-5630441E7765}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CD5CCC0F-5F29-4C42-A4C1-5630441E7765}.Release|x64.ActiveCfg = Release|x64
+		{CD5CCC0F-5F29-4C42-A4C1-5630441E7765}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8FAE08BE-634B-4C4F-8F87-6396EAA9A885}
+	EndGlobalSection
+EndGlobal

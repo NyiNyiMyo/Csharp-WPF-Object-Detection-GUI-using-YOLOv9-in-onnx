@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>gui_detection_onnx_gpu_video_WPF</RootNamespace>
+    <AssemblyName>gui_detection_onnx_gpu_video_WPF</AssemblyName>
+    <Platforms>AnyCPU;x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- GPU build: needs CUDA 12.x + cuDNN 9 installed. Automatically falls back to CPU. -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.Gpu" Version="1.20.1" />
+    <PackageReference Include="OpenCvSharp4" Version="4.10.0.20241108" />
+    <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.10.0.20241108" />
+  </ItemGroup>
+
+  <!-- Put your default model (v9-s_mit.onnx) next to the .csproj and it is copied to the output. -->
+  <ItemGroup>
+    <None Include="*.onnx" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,256 @@
+<Window
+    x:Class="gui_detection_onnx_gpu_video_WPF.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Makers - YOLOv9 Object Detection WPF (ONNX) GPU"
+    WindowState="Maximized" WindowStartupLocation="CenterScreen"
+    MinWidth="1100" MinHeight="680"
+    Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+    FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+    UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ===================== Header ===================== -->
+        <Border Grid.Row="0" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="0,0,0,1" Padding="22,12">
+            <StackPanel>
+                <TextBlock Text="📟 Makers - YOLOv9 Object Detection" FontSize="20" FontWeight="SemiBold" />
+                <TextBlock x:Name="ModeHint" Style="{StaticResource Dim}" Margin="0,2,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- ===================== Body ===================== -->
+        <Grid Grid.Row="1" Margin="16,16,16,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="170" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="340" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== Mode rail ===== -->
+            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="8" Margin="0,0,16,12">
+                <StackPanel>
+                    <TextBlock Text="MODES" Style="{StaticResource Dim}" FontWeight="SemiBold" Margin="10,4,0,10" />
+                    <RadioButton GroupName="Mode" Tag="0" IsChecked="True" Style="{StaticResource ModeRadio}" Checked="Mode_Checked">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE91B;" Foreground="#4CC2FF" /><TextBlock Text="Image" Margin="12,0,0,0" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton GroupName="Mode" Tag="1" Style="{StaticResource ModeRadio}" Checked="Mode_Checked">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE722;" Foreground="#6CCB5F" /><TextBlock Text="Webcam" Margin="12,0,0,0" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton GroupName="Mode" Tag="2" Style="{StaticResource ModeRadio}" Checked="Mode_Checked">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE714;" Foreground="#FF6B6B" /><TextBlock Text="Video" Margin="12,0,0,0" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton GroupName="Mode" Tag="3" Style="{StaticResource ModeRadio}" Checked="Mode_Checked">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8B7;" Foreground="#FFC83D" /><TextBlock Text="Folder" Margin="12,0,0,0" /></StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== Main column ===== -->
+            <Grid Grid.Column="1" Margin="0,0,16,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Toolbars: one per mode -->
+                <Border Grid.Row="0" Style="{StaticResource Card}" Padding="6">
+                    <Grid>
+                        <StackPanel x:Name="ImageBar" Orientation="Horizontal">
+                            <Button x:Name="LoadImageBtn" Style="{StaticResource ToolBtn}" Click="LoadImage_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8E5;" Foreground="#4CC2FF" /><TextBlock Text="Load Image" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Button x:Name="SaveImageBtn" Style="{StaticResource ToolBtn}" Click="SaveImage_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74E;" Foreground="#6CCB5F" /><TextBlock Text="Save Result" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Rectangle Style="{StaticResource Sep}" />
+                            <Button x:Name="ClearImageBtn" Style="{StaticResource ToolBtn}" Click="ClearImage_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;" Foreground="#FF6B6B" /><TextBlock Text="Clear" Margin="8,0,0,0" /></StackPanel></Button>
+                        </StackPanel>
+
+                        <StackPanel x:Name="WebcamBar" Orientation="Horizontal" Visibility="Collapsed">
+                            <Button x:Name="StartCamBtn" Style="{StaticResource ToolBtn}" Click="StartCam_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" Foreground="#6CCB5F" /><TextBlock Text="Start Webcam" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Button x:Name="StopCamBtn" Style="{StaticResource ToolBtn}" Click="StopCam_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE71A;" Foreground="#FF5A5A" /><TextBlock Text="Stop" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Rectangle Style="{StaticResource Sep}" />
+                            <Button x:Name="SwapCamBtn" Style="{StaticResource ToolBtn}" Click="SwapCam_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8AB;" Foreground="#B388FF" /><TextBlock Text="Swap Cam" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Button x:Name="CaptureBtn" Style="{StaticResource ToolBtn}" Click="Capture_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE722;" Foreground="#FF9F43" /><TextBlock Text="Capture" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Button x:Name="RescanBtn" Style="{StaticResource ToolBtn}" Click="Rescan_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE72C;" Foreground="#3DD9D6" /><TextBlock Text="Rescan" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Rectangle Style="{StaticResource Sep}" />
+                            <Button x:Name="ClearCamBtn" Style="{StaticResource ToolBtn}" Click="ClearCam_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;" Foreground="#FF6B6B" /><TextBlock Text="Clear" Margin="8,0,0,0" /></StackPanel></Button>
+                        </StackPanel>
+
+                        <StackPanel x:Name="VideoBar" Orientation="Horizontal" Visibility="Collapsed">
+                            <Button x:Name="SelectVideoBtn" Style="{StaticResource ToolBtn}" Click="SelectVideo_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8E5;" Foreground="#4CC2FF" /><TextBlock Text="Select Video" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Button x:Name="PlayPauseBtn" Style="{StaticResource ToolBtn}" Click="PlayPause_Click"><StackPanel Orientation="Horizontal"><TextBlock x:Name="PlayIcon" Style="{StaticResource Glyph}" Text="&#xE768;" Foreground="#6CCB5F" /><TextBlock x:Name="PlayLabel" Text="Play" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Button x:Name="StopVideoBtn" Style="{StaticResource ToolBtn}" Click="StopVideo_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE71A;" Foreground="#FF5A5A" /><TextBlock Text="Stop" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Rectangle Style="{StaticResource Sep}" />
+                            <Button x:Name="ClearVideoBtn" Style="{StaticResource ToolBtn}" Click="ClearVideo_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;" Foreground="#FF6B6B" /><TextBlock Text="Clear" Margin="8,0,0,0" /></StackPanel></Button>
+                        </StackPanel>
+
+                        <StackPanel x:Name="FolderBar" Orientation="Horizontal" Visibility="Collapsed">
+                            <Button x:Name="LoadFolderBtn" Style="{StaticResource ToolBtn}" Click="LoadFolder_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8B7;" Foreground="#FFC83D" /><TextBlock Text="Load Folder" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Button x:Name="ShuffleBtn" Style="{StaticResource ToolBtn}" Click="Shuffle_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8B1;" Foreground="#B388FF" /><TextBlock Text="Shuffle 4 Images" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Button x:Name="SaveFolderBtn" Style="{StaticResource ToolBtn}" Click="SaveFolder_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74E;" Foreground="#6CCB5F" /><TextBlock Text="Save Result" Margin="8,0,0,0" /></StackPanel></Button>
+                            <Rectangle Style="{StaticResource Sep}" />
+                            <Button x:Name="ClearFolderBtn" Style="{StaticResource ToolBtn}" Click="ClearFolder_Click"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;" Foreground="#FF6B6B" /><TextBlock Text="Clear" Margin="8,0,0,0" /></StackPanel></Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Display surface -->
+                <Border Grid.Row="1" Margin="0,0,0,12" CornerRadius="10" BorderThickness="1"
+                        Background="{StaticResource ViewBrush}" BorderBrush="{StaticResource CardBorderBrush}">
+                    <Grid>
+                        <Image x:Name="DisplayImage" Stretch="Uniform" Margin="8"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
+
+                        <StackPanel x:Name="Placeholder" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock x:Name="PlaceholderIcon" Style="{StaticResource Glyph}" FontSize="64"
+                                       Foreground="#3A4150" HorizontalAlignment="Center" Text="&#xE91B;" />
+                            <TextBlock x:Name="PlaceholderTitle" FontSize="18" FontWeight="SemiBold" Margin="0,14,0,4"
+                                       HorizontalAlignment="Center" TextAlignment="Center" />
+                            <TextBlock x:Name="PlaceholderHint" Style="{StaticResource Dim}"
+                                       HorizontalAlignment="Center" TextAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- FPS overlay (webcam / video) -->
+                        <Border x:Name="FpsOverlay" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20"
+                                Padding="12,7" CornerRadius="6" Background="#B3000000" Visibility="Collapsed">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Glyph}" FontSize="14" Text="&#xEC4A;" Foreground="#6CE08C" />
+                                <TextBlock x:Name="FpsText" Text="FPS 0.0" Foreground="White" Margin="8,0,0,0"
+                                           FontFamily="Cascadia Mono, Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+
+                        <ProgressBar x:Name="VideoProgress" Maximum="100" Height="5" BorderThickness="0"
+                                     Foreground="{StaticResource AccentBrush}" Background="#2C3240"
+                                     VerticalAlignment="Bottom" Margin="20,0,20,16" Visibility="Collapsed" />
+                        <ProgressBar x:Name="BusyBar" IsIndeterminate="True" Height="3" BorderThickness="0"
+                                     Foreground="{StaticResource AccentBrush}" Background="Transparent"
+                                     VerticalAlignment="Top" Visibility="Collapsed" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ===== Right panel ===== -->
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="0,0,2,0">
+
+                    <!-- Model -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE713;" Foreground="#4CC2FF" />
+                                <TextBlock Text="Model" Style="{StaticResource CardTitle}" Margin="8,0,0,0" />
+                            </StackPanel>
+                            <TextBlock x:Name="ModelNameText" Text="No model loaded" Foreground="{StaticResource AccentBrush}"
+                                       FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="ModelInfoText" Text="Input: –" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+                            <TextBlock x:Name="ProviderText" Text="Provider: –" Style="{StaticResource Dim}" Margin="0,2,0,0" />
+                            <Button x:Name="LoadModelBtn" Style="{StaticResource AccentBtn}" Margin="0,14,0,0" Click="LoadModel_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE8B7;" Foreground="#0B0D10" />
+                                    <TextBlock Text="Load model (ONNX)" Margin="8,0,0,0" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Thresholds -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE9E9;" Foreground="#FF9F43" />
+                                <TextBlock Text="Thresholds" Style="{StaticResource CardTitle}" Margin="8,0,0,0" />
+                            </StackPanel>
+                            <Grid>
+                                <TextBlock Text="Confidence" />
+                                <TextBlock x:Name="ConfValueText" Text="0.30" Foreground="#4CC2FF" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Slider x:Name="ConfSlider" Style="{StaticResource ThinSlider}" Foreground="#4CC2FF" Margin="0,6,0,0"
+                                    Minimum="0.05" Maximum="0.95" SmallChange="0.01" LargeChange="0.05" Value="0.30"
+                                    ValueChanged="ConfSlider_ValueChanged" />
+                            <Grid Margin="0,12,0,0">
+                                <TextBlock Text="IoU (NMS)" />
+                                <TextBlock x:Name="IouValueText" Text="0.40" Foreground="#FF9F43" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Slider x:Name="IouSlider" Style="{StaticResource ThinSlider}" Foreground="#FF9F43" Margin="0,6,0,0"
+                                    Minimum="0.05" Maximum="0.95" SmallChange="0.01" LargeChange="0.05" Value="0.40"
+                                    ValueChanged="IouSlider_ValueChanged" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Statistics -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE9D9;" Foreground="#6CCB5F" />
+                                <TextBlock Text="Statistics" Style="{StaticResource CardTitle}" Margin="8,0,0,0" />
+                            </StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Text="Detections" Style="{StaticResource Dim}" Margin="0,0,16,8" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="DetCountText" Text="0" Foreground="#6CCB5F" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                <TextBlock Grid.Row="1" Text="Inference" Style="{StaticResource Dim}" Margin="0,0,16,8" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="InferTimeText" Text="–" Foreground="#FFC83D" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                <TextBlock Grid.Row="2" Text="Resolution" Style="{StaticResource Dim}" Margin="0,0,16,8" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="ResolutionText" Text="–" Foreground="#4CC2FF" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                <TextBlock Grid.Row="3" Text="Source" Style="{StaticResource Dim}" Margin="0,0,16,0" />
+                                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="SourceText" Text="–" Foreground="#B388FF" FontWeight="SemiBold"
+                                           HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Detected objects -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE8FD;" Foreground="#B388FF" />
+                                <TextBlock Text="Detected objects" Style="{StaticResource CardTitle}" Margin="8,0,0,0" />
+                            </StackPanel>
+                            <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <ItemsControl x:Name="DetList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Margin="0,3">
+                                                <Border Width="10" Height="10" CornerRadius="5" Background="{Binding Brush}" VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding Text}" Margin="10,0,0,0" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ===================== Status bar ===================== -->
+        <Border Grid.Row="2" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="0,1,0,0" Padding="18,7">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="8" Height="8" Fill="#6CCB5F" VerticalAlignment="Center" />
+                    <TextBlock x:Name="StatusText" Text="Ready" FontSize="12" Margin="10,0,0,0" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" x:Name="StatusModeText" Text="Mode: Image" Style="{StaticResource Dim}" Margin="0,0,28,0" />
+                <TextBlock Grid.Column="2" x:Name="StatusProviderText" Text="ONNX Runtime" Style="{StaticResource Dim}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
